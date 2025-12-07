@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReUse & ReCreate - DIY Community</title>
+    <style>
+        /* --- CSS STYLES --- */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+
+        :root {
+            /* Leaf-Green and White Theme */
+            --primary-color: #6aa84f; /* Muted Leaf Green (for backgrounds, highlights) */
+            --secondary-color: #38761d; /* Darker Forest Green (for text, borders, CTAs) */
+            --light-bg: #f8fcf7; /* Near white background */
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.05); 
+            --border-color: #e6e9e5; /* Very light grey-green border */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER / NAVIGATION --- */
+        header {
+            background-color: var(--card-bg); /* Use white for clean header */
+            color: var(--text-color); 
+            padding: 15px 40px; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05); 
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--primary-color); /* Add a splash of green */
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8em;
+            font-weight: 800;
+            color: var(--secondary-color); /* Use dark green for contrast */
+        }
+
+        nav button {
+            background: none;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            font-size: 1em;
+            cursor: pointer;
+            margin-left: 10px;
+            padding: 8px 15px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        nav button:hover {
+            background-color: var(--primary-color); 
+            color: white;
+        }
+        
+        main {
+            padding: 0 20px 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            display: none;
+            padding: 0; 
+            border-radius: 0; 
+            box-shadow: none;
+            margin-top: 40px; 
+            margin-bottom: 30px;
+        }
+        
+        .active-section {
+            display: block;
+        }
+        
+        /* --- General Section Styling (Applied to all non-home sections) --- */
+        #about, #feed, #login, #register, #contact {
+            padding: 40px; 
+            border-radius: 12px;
+            background: var(--card-bg); 
+            box-shadow: var(--shadow-card); 
+            border: 1px solid var(--border-color);
+            min-height: 400px;
+            box-sizing: border-box;
+        }
+
+        #about h2, #feed h2, #login .form-container h2, #register .form-container h2, #contact .form-container h2 {
+            color: var(--secondary-color);
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--primary-color); /* Use primary color for section breaks */
+            text-align: center;
+        }
+        
+        /* About Section Specific */
+        #about h3 {
+            color: var(--primary-color);
+            margin-top: 30px;
+            font-size: 1.4em;
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 10px;
+        }
+
+        /* --- Home Page Styling for Clarity --- */
+        #home-hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); /* Gradient using green palette */
+            color: white;
+            padding: 70px 40px;
+            margin-top: 0;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 30px rgba(56, 118, 29, 0.3); /* Shadow based on secondary color */
+        }
+
+        #home-hero h1 {
+            font-size: 3.2em;
+            color: var(--card-bg); 
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.15);
+        }
+        
+        #home-hero p {
+            font-size: 1.3em;
+            color: #d6f2d8; /* Very light text */
+            margin-bottom: 30px;
+        }
+
+        #home-content {
+            display: grid;
+            gap: 40px; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Use grid for better layout on desktop */
+            padding: 0;
+            background: none; 
+            box-shadow: none;
+        }
+        
+        .home-section {
+            padding: 30px;
+            border-radius: 12px;
+            background: var(--card-bg); 
+            box-shadow: var(--shadow-card); 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: auto; 
+            box-sizing: border-box;
+            border: 1px solid var(--border-color);
+        }
+
+        .home-section:hover {
+            transform: translateY(-5px); 
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1); 
+        }
+
+        .home-section h2 {
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 8px;
+            font-size: 1.8em;
+            text-align: left; /* Align home section headers left */
+        }
+        
+        /* Steps List */
+        .steps-list {
+            list-style: none;
+            padding: 0;
+            counter-reset: step-counter;
+        }
+
+        .steps-list li {
+            counter-increment: step-counter;
+            margin-bottom: 15px;
+            padding: 15px 15px 15px 60px;
+            background: var(--light-bg); /* Use light background for steps */
+            border-left: 5px solid var(--primary-color);
+            border-radius: 6px;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            font-size: 0.95em;
+        }
+
+        .steps-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            background-color: var(--secondary-color); 
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1em;
+        }
+
+
+        /* Project List */
+        .project-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .project-list li {
+            background-color: var(--primary-color); 
+            color: white; /* White text on green background for readability */
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: 500;
+            border-left: 5px solid var(--secondary-color); 
+            text-align: center;
+        }
+
+        /* --- Feed Card Styles --- */
+        #feed-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .post-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex; 
+            flex-direction: column;
+            min-height: 350px;
+        }
+
+        .post-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .post-card .post-image {
+            width: 100%;
+            height: 180px; 
+            object-fit: cover; 
+            display: block;
+        }
+        
+        .post-card .post-content-area {
+            padding: 15px;
+            flex-grow: 1; 
+        }
+        
+        .post-card .post-content-area h3 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        
+        .post-card .author {
+            display: block;
+            margin-top: auto; 
+            font-size: 0.85em;
+            color: #666;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border-color);
+        }
+        
+        /* --- Form Styles --- */
+        .form-container {
+            max-width: 450px;
+            margin: 0 auto; 
+            padding: 30px;
+            border: 1px solid var(--border-color); 
+            border-radius: 10px;
+            background: var(--light-bg); 
+            box-shadow: var(--shadow-light);
+        }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-color); }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--primary-color); /* Use primary color for input border */
+            border-radius: 6px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        button[type="submit"], .cta-button {
+            background-color: var(--secondary-color); /* Use dark green for CTAs */
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.05em;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button[type="submit"]:hover, .cta-button:hover {
+            background-color: #274f14; /* Slightly darker shade of secondary color */
+            transform: translateY(-2px);
+        }
+        
+        /* Status Messages */
+        #auth-status, #reg-status, #contact-status {
+            text-align: center;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            opacity: 1; 
+        }
+        
+        /* Adjusted status colors for green theme */
+        .success { background-color: #d9ead3; color: #38761d; border: 1px solid #6aa84f; }
+        .error { background-color: #f4cccc; color: #cc0000; border: 1px solid #ea9999; }
+        .info { background-color: #fff2cc; color: #b45f06; border: 1px solid #f6b26b; }
+        
+        .hide {
+            display: none !important;
+        }
+
+        /* --- RESPONSIVENESS (Mobile First) --- */
+
+        /* Header Navigation for Mobile */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 15px 15px;
+            }
+
+            header h1 {
+                margin-bottom: 10px;
+                font-size: 1.6em;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap; 
+                justify-content: center;
+            }
+
+            nav button {
+                margin: 5px; 
+                font-size: 0.9em;
+                padding: 6px 10px;
+            }
+
+            main {
+                padding: 0 10px 20px 10px;
+            }
+
+            /* Adjust general section padding for smaller screens */
+            #about, #feed, #login, #register, #contact {
+                 padding: 20px; 
+            }
+
+            #home-hero {
+                padding: 40px 20px;
+                margin-bottom: 20px;
+            }
+
+            #home-hero h1 {
+                font-size: 2.2em;
+            }
+
+            #home-hero p {
+                font-size: 1em;
+            }
+            
+            #home-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .home-section {
+                padding: 20px;
+            }
+
+            .home-section h2 {
+                font-size: 1.5em;
+            }
+
+            .project-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+            
+            .post-card {
+                min-height: auto; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>♻️ ReUse & ReCreate</h1>
+        <nav>
+            <button onclick="showSection('home')">Home</button>
+            <button onclick="showSection('about')">About Us</button>
+            <button onclick="showSection('feed')">Feed</button>
+            <button id="auth-nav-button" onclick="showSection('login')">Login/Register</button>
+            <button class="hide" id="logout-button" onclick="logoutUser()">Logout</button>
+            <button onclick="showSection('contact')">Contact Us</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="active-section">
+            <div id="home-hero">
+                <h1>The Global DIY Upcycling Community</h1>
+                <p>Inspiring creativity, saving money, and protecting the planet one repurposed project at a time.</p>
+                <button class="cta-button" onclick="showSection('feed')" style="max-width: 300px; margin: 20px auto 0; background-color: var(--primary-color);">Explore Projects</button>
+            </div>
+            
+            <div id="home-content">
+                
+                <div class="home-section">
+                    <h2>What We Do: The Core Mission 🎯</h2>
+                    <p>Welcome to **ReUse & ReCreate**, your community hub dedicated to **upcycling** and **creative repurposing**. We provide a platform for makers, hobbyists, and environmentalists to share detailed, step-by-step guides on turning discarded materials into valuable new items. Our goal is to foster a circular economy by inspiring individuals to reduce waste and find beauty and utility in old, forgotten things.</p>
+
+                    <h3>A World of Potential</h3>
+                    <p>We host projects across all categories, ensuring that whether you have old wood, plastic, fabric, or electronics, you can find a guide to give them a second life. Our content is curated and verified by the community to ensure safety and quality.</p>
+                    
+                    <h4>Popular Project Categories:</h4>
+                    <ul class="project-list">
+                        <li>Furniture & Decor</li>
+                        <li>Garden & Outdoors</li>
+                        <li>Fashion & Accessories</li>
+                        <li>Kids' Toys & Games</li>
+                        <li>Functional Storage</li>
+                    </ul>
+                </div>
+
+                <div class="home-section">
+                    <h2>Why Join Our Community? 💡</h2>
+                    <p style="font-weight: 600;">Joining us means becoming part of a global movement that benefits your wallet, your creativity, and the planet. We connect you with thousands of like-minded individuals.</p>
+                    
+                    <h3>The Member Benefits:</h3>
+                    <ul style="list-style: disc; padding-left: 20px; font-size: 1em;">
+                        <li>**Save Money:** Learn to make what you need from materials you already own, drastically cutting down on consumer spending.</li>
+                        <li>**Inspire & Be Inspired:** Get instant access to thousands of innovative projects, from simple kitchen hacks to complex furniture builds.</li>
+                        <li>**Contribute to Sustainability:** Every upcycled item keeps valuable resources out of landfills, helping you reduce your personal environmental footprint.</li>
+                        <li>**Connect:** Engage with other passionate DIY creators, ask questions in project comment sections, and participate in community challenges.</li>
+                        <li>**Recognition:** Earn badges and recognition for contributing high-quality, popular tutorials!</li>
+                    </ul>
+                    
+                    <p>Our focus is on making sustainability accessible and fun for everyone, regardless of skill level. Start your zero-waste journey today!</p>
+                </div>
+                
+                <div class="home-section">
+                    <h2>How to Get Started (3 Simple Steps) ⚙️</h2>
+                    <p>It's easy to jump into the world of creative reuse! Follow these steps, and you'll be upcycling in no time.</p>
+                    <ol class="steps-list">
+                        <li>**Register:** <span style="font-weight: 600;">Create a free account</span> using your email or a preferred username. This allows you to track your favorite guides and save projects for later.</li>
+                        <li>**Browse the Feed:** Head over to the **Feed** section to explore the latest creations submitted by users worldwide. You can filter by material (e.g., glass, wood, plastic) or by difficulty level.</li>
+                        <li>**Upload Your Project:** Already have a great idea? Log in and use the upload tool to share your step-by-step guide, photos, and tips to teach and inspire others!</li>
+                    </ol>
+                    
+                    <p>Don't wait—the planet needs your creativity! Every small project makes a big difference. We look forward to seeing your genius!</p>
+                    <button class="cta-button" onclick="showSection('register')" style="max-width: 100%; display: block; margin: 25px auto 0;">Join the Community Now</button>
+                </div>
+            </div>
+            
+        </section>
+        
+        <section id="about">
+            <div id="about-content">
+                <h2>About ReUse & ReCreate 🤝</h2>
+                <p>We believe that every piece of 'trash' has the potential to be a treasure. **ReUse & ReCreate** was founded in 2024 by a small team of environmental enthusiasts and DIY veterans who wanted a central, high-quality resource for upcycling ideas.</p>
+                
+                <h3>Our Vision</h3>
+                <p>To be the world's leading online library for sustainable, creative reuse projects, empowering millions of people to reduce their environmental footprint while expressing their creativity.</p>
+                
+                <h3>Our Values</h3>
+                <ul style="list-style: disc; padding-left: 20px;">
+                    <li>**Sustainability:** Prioritizing eco-friendly and low-impact projects.</li>
+                    <li>**Community:** Fostering a supportive environment where all skill levels are welcome.</li>
+                    <li>**Innovation:** Encouraging new and imaginative uses for discarded materials.</li>
+                </ul>
+                <p style="margin-top: 30px; text-align: center;">Join us in making a positive impact. <button style="color: var(--secondary-color); border: none; background: none; cursor: pointer; padding: 0; font-weight: 600;" onclick="showSection('register')">Start upcycling today!</button></p>
+            </div>
+        </section>
+
+        <section id="feed">
+            <h2>Community Creations Feed 💡</h2>
+            <div id="login-to-post-message" class="info hide" style="margin-bottom: 20px;">
+                To upload your own steps, please **Login** or **Register** first!
+            </div>
+            <div id="feed-content">
+                </div>
+        </section>
+
+        <section id="login">
+            <div class="form-container">
+                <h2>User Login</h2>
+                <div id="auth-status" class="hide success"></div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email:</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password:</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit">Secure Login</button>
+                </form>
+                <p style="text-align: center; margin-top: 15px; color: #777;">
+                    Don't have an account? <button style="color: var(--secondary-color); border: none; background: none; cursor: pointer; padding: 0; font-weight: 600;" onclick="showSection('register')">Register here</button>
+                </p>
+            </div>
+        </section>
+
+        <section id="register">
+            <div class="form-container">
+                <h2>User Registration</h2>
+                <div id="reg-status" class="hide success"></div>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="reg-username">Username:</label>
+                        <input type="text" id="reg-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email:</label>
+                        <input type="email" id="reg-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Password (min 6 chars):</label>
+                        <input type="password" id="reg-password" required minlength="6">
+                    </div>
+                    <button type="submit">Create Account</button>
+                </form>
+                <p style="text-align: center; margin-top: 15px; color: #777;">
+                    Already have an account? <button style="color: var(--secondary-color); border: none; background: none; cursor: pointer; padding: 0; font-weight: 600;" onclick="showSection('login')">Login here</button>
+                </p>
+            </div>
+        </section>
+        
+        <section id="contact">
+            <div class="form-container">
+                <h2>Contact Our Team 📧</h2>
+                <p style="text-align: center;">Have questions, suggestions, or feedback? Send us a message!</p>
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="contact-name">Your Name:</label>
+                        <input type="text" id="contact-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Your Email:</label>
+                        <input type="email" id="contact-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Message:</label>
+                        <textarea id="contact-message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit">Send Message</button>
+                </form>
+                <div id="contact-status" class="hide success" style="margin-top: 20px;">Thank you for your message! We'll be in touch soon.</div>
+            </div>
+        </section>
+
+    </main>
+    
+    <script>
+        /* --- JAVASCRIPT LOGIC --- */
+
+        // 1. DATA (Simulated Database)
+        let currentUser = null; 
+        let registeredUsers = {}; 
+
+        const postsData = [
+            { id: 1, title: "Tire Ottoman: Old Car Tire to Seating", author: "UpCyclePro", content: "Wrap an old car tire with rope or fabric and place a wooden top for a unique, sturdy ottoman. It's a great beginner project!", imageUrl: "https://images.unsplash.com/photo-1594953787363-22873130c0ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" },
+            { id: 2, title: "Plastic Bottle Planters: Self-Watering System", author: "EcoGardener", content: "Cut plastic bottles in half, invert the top half into the bottom half, and use a cotton wick to create a self-watering herb garden. Perfect for small spaces.", imageUrl: "https://images.unsplash.com/photo-1616016149453-6112c3f5d54e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" },
+            { id: 3, title: "Mason Jar Storage: Spice Rack Upgrade", author: "KitchenHacks", content: "Attach jar lids to the underside of kitchen cabinets. Fill jars with spices and screw them onto the fixed lids for easy access and counter space saving.", imageUrl: "https://images.unsplash.com/photo-1627993077651-7f83b6389274?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" },
+            { id: 4, title: "Book Shelves: Old Skateboard Deck", author: "SkateArt", content: "Mount an old skateboard deck to the wall using sturdy 'L' brackets to create a cool, floating shelf perfect for small books or displaying art.", imageUrl: "https://images.unsplash.com/photo-1549419130-1b20313f8373?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" },
+            { id: 5, title: "CD Case Photo Frames: Mini Displays", author: "MemoryCrafter", content: "Repurpose old plastic CD jewel cases by inserting your favorite photos and using the hinged plastic stand to display them on your desk or windowsill.", imageUrl: "https://images.unsplash.com/photo-1581456956795-02195f1fa02f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" },
+            { id: 6, title: "Denim Rug: Woven from Old Jeans", author: "Jeanious", content: "Cut old denim jeans into long strips, knot them together, and weave or braid them into a durable, stylish floor rug or bath mat. Eco-friendly fashion!", imageUrl: "https://images.unsplash.com/photo-1620799140409-56371a55f942?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" },
+            { id: 7, title: "Wine Cork Trivet: Protecting Counters", author: "CorkMaster", content: "Glue wine corks together in a pattern (circular or rectangular) using strong adhesive to create a heat-resistant trivet for hot pots and pans.", imageUrl: "https://images.unsplash.com/photo-1510250682540-f1c5c5ec2f47?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" },
+            { id: 8, title: "Pallet Coffee Table: Rustic Living Room", author: "WoodWorker", content: "Disassemble a discarded wooden pallet, clean the wood, reassemble into a small coffee table, and apply a sealant for a chic, rustic look.", imageUrl: "https://images.unsplash.com/photo-1563729784478-f72671375d04?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" },
+            { id: 9, title: "T-Shirt Tote Bag: No-Sew Project", author: "FashionFix", content: "Cut the sleeves and neckline off an old T-shirt, and then cut and knot the bottom hem to create a simple, reusable shopping bag. Great for beginners!", imageUrl: "https://images.unsplash.com/photo-1567401893414-76b7b1e5dc47?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" },
+            { id: 10, title: "Broken China Mosaic: Garden Stepping Stone", author: "TileArtist", content: "Use colorful pieces of broken ceramic plates or tiles embedded in concrete to create beautiful, unique mosaic stepping stones for your garden path.", imageUrl: "https://images.unsplash.com/photo-1598282366718-d7d8c6b71f92?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" }
+        ];
+
+        // 2. DOM MANIPULATION / VIEW CONTROLLER
+        const sections = document.querySelectorAll('section');
+        const feedContainer = document.getElementById('feed-content');
+        const authNavButton = document.getElementById('auth-nav-button');
+        const logoutButton = document.getElementById('logout-button');
+        const loginPostMessage = document.getElementById('login-to-post-message');
+
+        /**
+         * Hides all sections and shows the requested one.
+         */
+        function showSection(id) {
+            sections.forEach(sec => {
+                sec.classList.remove('active-section');
+            });
+            const activeSection = document.getElementById(id);
+            if (activeSection) {
+                activeSection.classList.add('active-section');
+            }
+            updateNav(); // Call updateNav every time a section changes to manage the login/post message
+        }
+
+        /**
+         * Renders the hardcoded posts into the feed section.
+         */
+        function renderFeed() {
+            feedContainer.innerHTML = ''; // Clear previous content
+            postsData.forEach(post => {
+                const card = document.createElement('div');
+                card.classList.add('post-card');
+                card.innerHTML = `
+                    <img src="${post.imageUrl}" alt="${post.title}" class="post-image" loading="lazy">
+                    <div class="post-content-area">
+                        <h3>${post.title}</h3>
+                        <p>${post.content.substring(0, 120)}...</p>
+                        <span class="author">By: **${post.author}**</span>
+                    </div>
+                `;
+                feedContainer.appendChild(card);
+            });
+        }
+        
+        /**
+         * Updates the navigation bar and feed message based on login status.
+         */
+        function updateNav() {
+            const onFeedPage = document.getElementById('feed').classList.contains('active-section');
+
+            if (currentUser) {
+                authNavButton.classList.add('hide');
+                logoutButton.classList.remove('hide');
+                logoutButton.textContent = `Logout (${currentUser.username})`;
+                loginPostMessage.classList.add('hide');
+            } else {
+                authNavButton.classList.remove('hide');
+                logoutButton.classList.add('hide');
+                authNavButton.textContent = 'Login/Register';
+                // Only show login message if we are on the feed page
+                if (onFeedPage) {
+                    loginPostMessage.classList.remove('hide');
+                } else {
+                    loginPostMessage.classList.add('hide');
+                }
+            }
+        }
+
+
+        // 3. AUTHENTICATION LOGIC (Simulated)
+        
+        /**
+         * Displays a status message in the authentication sections.
+         */
+        function displayAuthStatus(id, message, type) {
+            const statusElement = document.getElementById(id);
+            statusElement.textContent = message;
+            statusElement.className = `${type}`;
+            statusElement.classList.remove('hide');
+            
+            setTimeout(() => {
+                statusElement.classList.add('hide');
+            }, 5000);
+        }
+
+        /**
+         * Simulates user registration.
+         */
+        function registerUser(e) {
+            e.preventDefault();
+            const username = document.getElementById('reg-username').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            
+            if (registeredUsers[email]) {
+                displayAuthStatus('reg-status', 'Error: This email is already registered.', 'error');
+                return;
+            }
+            if (password.length < 6) {
+                 displayAuthStatus('reg-status', 'Error: Password must be at least 6 characters long.', 'error');
+                return;
+            }
+            
+            registeredUsers[email] = { username, password }; 
+            displayAuthStatus('reg-status', 'Registration successful! Redirecting to login...', 'success');
+            document.getElementById('register-form').reset();
+            
+            setTimeout(() => {
+                showSection('login');
+                displayAuthStatus('auth-status', 'Please log in with your new account.', 'info');
+            }, 1500);
+        }
+
+        /**
+         * Simulates user login.
+         */
+        function loginUser(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            const user = registeredUsers[email];
+            
+            if (user && user.password === password) {
+                currentUser = { username: user.username, email: email };
+                displayAuthStatus('auth-status', `Welcome back, ${user.username}! Redirecting to feed...`, 'success');
+                document.getElementById('login-form').reset();
+                updateNav();
+                
+                setTimeout(() => {
+                    showSection('feed');
+                }, 1500);
+                
+            } else {
+                displayAuthStatus('auth-status', 'Error: Invalid email or password.', 'error');
+            }
+        }
+
+        /**
+         * Logs out the current user.
+         */
+        function logoutUser() {
+            currentUser = null;
+            updateNav();
+            alert("You have been successfully logged out.");
+            showSection('home');
+        }
+
+        // 4. CONTACT FORM LOGIC
+        
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            
+            document.getElementById('contact-form').reset();
+            const status = document.getElementById('contact-status');
+            status.textContent = "Thank you for your message! We'll be in touch soon.";
+            status.classList.remove('hide');
+            
+            setTimeout(() => {
+                status.classList.add('hide');
+            }, 5000);
+        }
+        
+        // 5. INITIALIZATION
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add a test user
+            registeredUsers['test@mail.com'] = { username: 'Tester', password: 'password123' };
+            
+            // Attach form listeners
+            document.getElementById('register-form').addEventListener('submit', registerUser);
+            document.getElementById('login-form').addEventListener('submit', loginUser);
+            document.getElementById('contact-form').addEventListener('submit', handleContactSubmit);
+
+            // Initial view setup
+            renderFeed();
+            
+            // Set initial state for nav and section
+            showSection('home');
+            updateNav(); 
+            
+        });
+
+    </script>
+</body>
+</html>
